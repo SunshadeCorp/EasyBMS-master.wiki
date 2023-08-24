@@ -22,7 +22,7 @@ läuft mit im GPIO Control Dienst (doppelt wirkend , trennt 12V und Relaisausgan
 ### Wenn die Slaves keinen Heartbeat empfangen, hören sie auf zu balancen
 * Falls einer der Slaves keine neuen Ausgleichsauslösesignale empfängt, wird der aktuelle Ausgleichsvorgang dennoch abgeschlossen (bis zu maximal 120 Sekunden); danach wird kein neuer Ausgleichsvorgang gestartet.
 
-Offen für Diskusion
+# Offen für Diskusion
 
 ### Heartbeat von den Slaves wird nicht wie erwartet empfangen  (noch nicht implementiert)
 * die Uptime der Slaves wird überwacht im Master
