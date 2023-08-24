@@ -1,15 +1,13 @@
 # Safety Functions
 
-
+## Master-Seitig 
 ### Notaus wird gedrückt
-läuft mit im GPIO Control Dienst (doppelt wirkend , trennt 12V und Relaisausgang wird auf 0 gesetzt)
+* läuft mit im GPIO Control Dienst (doppelt wirkend , trennt 12V und Relaisausgang wird auf 0 gesetzt)
 
 ### Werte, die ankommen sind nicht in Ordnung/Zelle außerhalb der Limits
 * Limits für Zellwerte sind über/unterschritten
 
-### ESP sendet keine neuen Werte mehr (noch nicht implementiert)
-* Das passiert, wenn der pec15_error vor dem Senden gesetzt war
-* Wenn der pec15_error fehlerfrei ist, werden Werte gesendet
+### Der Master empfängt keine neuen Werte von den Slaves mehr (noch nicht implementiert)
 * Wenn Werte sich nicht mehr aktualisieren für 3 Minuten, trennt der Master die Relais
 * Basiert stark auf dem Zeitstempelvergleich im Master
 * diese Methode toleriert einen ESP-Neustart
@@ -18,6 +16,13 @@ läuft mit im GPIO Control Dienst (doppelt wirkend , trennt 12V und Relaisausgan
 * Minimal/Maximalspannung ist überschritten
 * Differenz zwischen gemessen und berechnet ist zu groß (>5%)
 * Wenn Werte sich nicht mehr aktualisieren für 3 Minuten, trennt der Master die Relais
+
+## Slave-Seitig 
+
+### ESP sendet keine neuen Werte mehr, wenn die pec15-Checksum falsch war (noch nicht implementiert)
+* Wenn der pec15_error fehlerfrei ist, werden Werte gesendet
+* Wenn der pec15_error fehlerhaft ist, werden keine Werte mehr gesendet
+
 
 ### Wenn die Slaves keinen Heartbeat empfangen, hören sie auf zu balancen
 * Falls einer der Slaves keine neuen Ausgleichsauslösesignale empfängt, wird der aktuelle Ausgleichsvorgang dennoch abgeschlossen (bis zu maximal 120 Sekunden); danach wird kein neuer Ausgleichsvorgang gestartet.
